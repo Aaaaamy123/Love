@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>祝福弹窗雨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      width: 100vw;
+      color: #fff;
+    }
+
+    .tip {
+      position: absolute;
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      white-space: nowrap;
+      font-size: 16px;
+      animation-name: float;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { transform: translateY(-40px); opacity: 1; }
+      100% { transform: translateY(40px); opacity: 0; }
+    }
+
+    .center-text {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 32px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+      pointer-events: none;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="center-text">给你的祝福 ✨</div>
+  <div class="hint">刷新页面可以看到新的祝福组合</div>
+
+  <script>
+    const TIPS = [
+      "终会再见", "保持微笑~", "元气满满呀", "平安喜乐",
+      "保持好心情", "好好爱自己", "生日快乐！",
+      "梦想成真", "万事如意", "金榜题名",
+      "顺顺利利", "早点休息~", "愿所有烦恼都消失",
+      "别熬夜啦", "今天过得开心嘛", "offer都来！"
+    ];
+
+    const COLORS = [
+      "#ffc0cb", "#87cefa", "#90ee90", "#e6e6fa",
+      "#fffacd", "#dda0dd", "#ff7f50", "#ffe4c4",
+      "#7fffd4", "#ffe4e1", "#f0fff0", "#fff0f5"
+    ];
+
+    const NUM_TIPS = 120; // 数量可以调大/调小
+
+    function randomItem(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function createTip() {
+      const div = document.createElement("div");
+      div.className = "tip";
+      div.textContent = randomItem(TIPS);
+
+      const bg = randomItem(COLORS);
+      div.style.backgroundColor = bg;
+
+      // 随机位置
+      const vw = Math.random() * 100;
+      const vh = Math.random() * 100;
+      div.style.left = vw + "vw";
+      div.style.top = vh + "vh";
+
+      // 随机动画时长和开始时间
+      const duration = 4 + Math.random() * 4; // 4~8秒
+      const delay = Math.random() * 4;        // 0~4秒
+      div.style.animationDuration = duration + "s";
+      div.style.animationDelay = delay + "s";
+
+      document.body.appendChild(div);
+    }
+
+    for (let i = 0; i < NUM_TIPS; i++) {
+      createTip();
+    }
+  </script>
+</body>
+</html>
